@@ -1,7 +1,7 @@
 # SDODS Scoop bucket
 
 ```powershell
-scoop bucket add sdods https://github.com/siri1410/scoop-sdods
+scoop bucket add sdods https://github.com/YarlisAISolutions/scoop-sdods
 ```
 
 ```powershell
@@ -12,12 +12,9 @@ Installs the **SDODS desktop app** — BDD test automation for UI, API and hybri
 <https://sdods.com>. For the command line on Windows, use npm (`npm install -g @sdods/cli`) or the
 PowerShell installer at <https://sdods.com/install>.
 
-## The manifest arrives with the first desktop release
+## This repository holds the manifest only
 
-`bucket/` is empty until a `desktop-v*` release is published, and that is deliberate rather than
-unfinished: the manifest carries the SHA-256 of the installer it downloads, so it cannot be written
-before that installer exists. `scripts/sync-channels.ts` in the SDODS repository renders it from the
-real release asset and never from a transcribed checksum.
-
-Until then `scoop install sdods` will not find a manifest here. sdods.com does not advertise this
-channel until it does.
+`bucket/sdods.json` is generated in the SDODS repository by `scripts/sync-channels.ts`, which
+computes each SHA-256 from the release installer it downloads, never from a transcribed checksum.
+Do not edit it here — a hand-edited manifest is one that drifts from the release it claims to
+install.
